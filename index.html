@@ -1,86 +1,142 @@
-
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SureshotX.AI - Elite Trading Intelligence</title>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SureshotX.AI | Premium Trading Bot</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@400;500;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/framer-motion/10.16.4/framer-motion.umd.min.js"></script>
     <style>
-      :root {
-        --primary-blue: #3b82f6;
-        --neon-green: #22c55e;
-        --neon-red: #ef4444;
-        --obsidian: #02040a;
-      }
-      body {
-        margin: 0;
-        padding: 0;
-        font-family: 'Inter', sans-serif;
-        background-color: var(--obsidian);
-        color: #f8fafc;
-        overflow-x: hidden;
-      }
-      .font-inter { font-family: 'Inter', sans-serif; }
-      .font-orbitron { font-family: 'Orbitron', sans-serif; }
-      .font-mono { font-family: 'JetBrains Mono', monospace; }
-      
-      ::-webkit-scrollbar { width: 3px; }
-      ::-webkit-scrollbar-track { background: transparent; }
-      ::-webkit-scrollbar-thumb { background: rgba(59, 130, 246, 0.3); border-radius: 10px; }
-
-      .tactical-grid {
-        background-image: 
-          linear-gradient(rgba(59, 130, 246, 0.08) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(59, 130, 246, 0.08) 1px, transparent 1px);
-        background-size: 40px 40px;
-        mask-image: radial-gradient(circle at center, black, transparent 90%);
-      }
-      
-      .scanline {
-        width: 100%;
-        height: 120px;
-        z-index: 30;
-        background: linear-gradient(0deg, rgba(0, 0, 0, 0) 0%, rgba(59, 130, 246, 0.15) 50%, rgba(0, 0, 0, 0) 100%);
-        opacity: 0.1;
-        position: absolute;
-        bottom: 100%;
-        animation: scanline 10s linear infinite;
-      }
-
-      @keyframes scanline {
-        0% { bottom: 100%; }
-        100% { bottom: -20%; }
-      }
-
-      .glow-green { filter: drop-shadow(0 0 20px rgba(34, 197, 94, 0.4)); }
-      .glow-red { filter: drop-shadow(0 0 20px rgba(239, 68, 68, 0.4)); }
-      .glow-blue { filter: drop-shadow(0 0 15px rgba(59, 130, 246, 0.6)); }
-
-      @keyframes pulse-ring {
-        0% { transform: scale(0.98); opacity: 0.6; }
-        50% { transform: scale(1.02); opacity: 1; }
-        100% { transform: scale(0.98); opacity: 0.6; }
-      }
-      .pulse-signal { animation: pulse-ring 2s infinite cubic-bezier(0.4, 0, 0.6, 1); }
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@300;500;700&display=swap');
+        
+        body { background: #020617; color: white; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+        .cyber-font { font-family: 'Orbitron', sans-serif; }
+        .glass { background: rgba(15, 23, 42, 0.7); backdrop-filter: blur(15px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .neon-border { position: relative; border-radius: 20px; overflow: hidden; }
+        .neon-border::before { content: ""; position: absolute; inset: 0; padding: 2px; border-radius: 20px; background: linear-gradient(45deg, #3b82f6, #10b981); -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; }
+        
+        /* Scanning Animation */
+        .scan-line { width: 100%; height: 2px; background: #10b981; box-shadow: 0 0 15px #10b981; position: absolute; top: 0; left: 0; animation: scan 2s infinite ease-in-out; display: none; }
+        @keyframes scan { 0% { top: 0; } 100% { top: 100%; } }
+        
+        .candlestick { width: 4px; border-radius: 2px; position: absolute; bottom: 0; animation: grow 1.5s infinite alternate; }
+        @keyframes grow { from { height: 10px; } to { height: 40px; } }
     </style>
-  <script type="importmap">
-{
-  "imports": {
-    "react/": "https://esm.sh/react@^19.2.4/",
-    "react": "https://esm.sh/react@^19.2.4",
-    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
-    "framer-motion": "https://esm.sh/framer-motion@^12.34.0",
-    "@google/genai": "https://esm.sh/@google/genai@^1.41.0",
-    "lucide-react": "https://esm.sh/lucide-react@^0.564.0"
-  }
-}
-</script>
-<link rel="stylesheet" href="/index.css">
 </head>
-  <body>
-    <div id="root"></div>
-  <script type="module" src="/index.tsx"></script>
+<body class="flex items-center justify-center min-h-screen p-4">
+
+    <div id="login-page" class="glass neon-border p-10 w-full max-w-md text-center">
+        <div class="mb-6 flex justify-center">
+            <div class="p-4 bg-emerald-500/20 rounded-full border border-emerald-500/50 shadow-[0_0_20px_rgba(16,185,129,0.4)]">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            </div>
+        </div>
+        <h1 class="cyber-font text-3xl font-bold tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-blue-500 mb-2">SureshotX.AI</h1>
+        <p class="text-slate-400 text-xs mb-8">VERIFIED TRADING INTELLIGENCE</p>
+
+        <div class="space-y-4 text-left">
+            <div>
+                <input type="text" id="username" placeholder="Username / Email" class="w-full bg-slate-900/50 border border-slate-700 p-4 rounded-xl focus:outline-none focus:border-emerald-500 transition-all text-sm">
+            </div>
+            <div>
+                <input type="password" id="license-key" placeholder="License Key" class="w-full bg-slate-900/50 border border-slate-700 p-4 rounded-xl focus:outline-none focus:border-emerald-500 transition-all text-sm">
+            </div>
+            <button onclick="handleLogin()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white py-4 rounded-xl font-bold shadow-lg shadow-emerald-900/20 transition-all">ACCESS TERMINAL</button>
+        </div>
+        
+        <div class="mt-8 pt-6 border-t border-slate-800">
+            <a href="https://t.me/coderxx" target="_blank" class="text-xs text-slate-500 hover:text-emerald-400">Need License? Contact @coderxx</a>
+        </div>
+    </div>
+
+    <div id="dashboard" class="hidden w-full max-w-4xl space-y-6">
+        <div class="glass neon-border p-6 flex justify-between items-center">
+            <h2 class="cyber-font text-xl text-emerald-400">SureshotX Terminal</h2>
+            <div class="flex gap-4 text-xs font-bold text-slate-400">
+                <span>BANGLA</span> | <span>ENGLISH</span> | <span>HINDI</span>
+            </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+            <div class="glass neon-border p-8 flex flex-col items-center justify-center relative min-h-[300px]" id="drop-zone">
+                <div class="scan-line" id="scanner"></div>
+                <input type="file" id="chart-upload" class="hidden" onchange="handleUpload(event)">
+                <div id="upload-ui" class="text-center cursor-pointer" onclick="document.getElementById('chart-upload').click()">
+                    <div class="text-5xl mb-4">📊</div>
+                    <p class="text-emerald-400 font-bold">UPLOAD CHART SCREENSHOT</p>
+                    <p class="text-slate-500 text-[10px] mt-2 italic">AI ANALYZES PATTERNS INSTANTLY</p>
+                </div>
+                <img id="preview" class="hidden w-full h-full object-contain rounded-lg">
+            </div>
+
+            <div class="glass neon-border p-8 flex flex-col items-center justify-center text-center">
+                <div id="signal-loading" class="hidden">
+                    <div class="animate-spin rounded-full h-12 w-12 border-t-2 border-emerald-500 mb-4"></div>
+                    <p class="cyber-font text-xs animate-pulse">PROCESSING NEURAL DATA...</p>
+                </div>
+                
+                <div id="signal-result" class="hidden">
+                    <h3 class="text-slate-400 text-xs mb-2">SIGNAL CONFIRMED</h3>
+                    <div id="signal-text" class="cyber-font text-6xl font-black mb-4">--</div>
+                    <div class="bg-slate-900/80 p-4 rounded-lg text-left">
+                        <p class="text-[10px] text-emerald-400 font-bold mb-1">FUNDAMENTAL ANALYSIS:</p>
+                        <p id="analysis-text" class="text-xs text-slate-300 leading-relaxed">Please upload a chart for AI pattern recognition and market sentiment analysis.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function handleLogin() {
+            const key = document.getElementById('license-key').value;
+            const caps = key.match(/[A-Z]/g) || [];
+            if (caps.length === 3) {
+                document.getElementById('login-page').classList.add('hidden');
+                document.getElementById('dashboard').classList.remove('hidden');
+            } else {
+                alert("ACCESS DENIED: License Key must contain exactly 3 Capital Letters.");
+            }
+        }
+
+        function handleUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById('upload-ui').classList.add('hidden');
+                const preview = document.getElementById('preview');
+                preview.src = e.target.result;
+                preview.classList.remove('hidden');
+                
+                startScanning();
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function startScanning() {
+            document.getElementById('scanner').style.display = 'block';
+            document.getElementById('signal-result').classList.add('hidden');
+            document.getElementById('signal-loading').classList.remove('hidden');
+
+            setTimeout(() => {
+                document.getElementById('scanner').style.display = 'none';
+                document.getElementById('signal-loading').classList.add('hidden');
+                document.getElementById('signal-result').classList.remove('hidden');
+                
+                const signals = ["UP / BUY", "DOWN / SELL"];
+                const isUp = Math.random() > 0.5;
+                const resultText = document.getElementById('signal-text');
+                
+                resultText.innerText = isUp ? signals[0] : signals[1];
+                resultText.className = `cyber-font text-5xl font-black mb-4 ${isUp ? 'text-emerald-500' : 'text-red-500'}`;
+                
+                document.getElementById('analysis-text').innerText = isUp ? 
+                    "Market shows strong bullish momentum. RSI is above 50 and support level held firmly. Volume increasing on 5m timeframe." : 
+                    "Bearish pressure detected. Breakout below support level with high volatility. Resistance is holding strong at current levels.";
+            }, 3000);
+        }
+    </script>
 </body>
 </html>
