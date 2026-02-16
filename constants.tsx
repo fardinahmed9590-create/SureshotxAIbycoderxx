@@ -1,0 +1,92 @@
+
+import { LocalizationStrings, Language } from './types';
+
+export const LANGUAGES: { code: Language; label: string }[] = [
+  { code: 'en', label: 'English' },
+  { code: 'bn', label: 'বাংলা' },
+  { code: 'ur', label: 'اردو' },
+  { code: 'hi', label: 'हिन्दी' },
+];
+
+export const TRANSLATIONS: Record<Language, LocalizationStrings> = {
+  en: {
+    title: 'SureshotX.AI',
+    loginTitle: 'Neural Terminal Access',
+    emailLabel: 'Email Address',
+    emailPlaceholder: 'Enter your email...',
+    keyLabel: 'License Key',
+    keyPlaceholder: 'Enter your 3-Cap license key...',
+    loginButton: 'INITIALIZE SYSTEM',
+    needLicense: 'Need a license?',
+    invalidKey: 'invalid license key, contact @coderxx',
+    dashboardTitle: 'Trading Terminal',
+    uploadZone: 'Drop Chart Screenshot Here',
+    scanning: 'NEURAL SCAN IN PROGRESS...',
+    signalTitle: 'AI SIGNAL OUTPUT',
+    buySignal: 'STRONG BUY / UP',
+    sellSignal: 'STRONG SELL / DOWN',
+    confidence: 'CONFIDENCE LEVEL',
+    analysisTitle: 'FUNDAMENTAL MARKET ANALYSIS',
+    waitAnalysis: 'Analyzing market conditions...'
+  },
+  bn: {
+    title: 'SureshotX.AI',
+    loginTitle: 'নিউরাল টার্মিনাল এক্সেস',
+    emailLabel: 'ইমেইল ঠিকানা',
+    emailPlaceholder: 'আপনার ইমেইল দিন...',
+    keyLabel: 'লাইসেন্স কী',
+    keyPlaceholder: 'আপনার ৩-ক্যাপ লাইসেন্স কী দিন...',
+    loginButton: 'সিস্টেম শুরু করুন',
+    needLicense: 'লাইসেন্স প্রয়োজন?',
+    invalidKey: 'অকার্যকর লাইসেন্স কী, যোগাযোগ করুন @coderxx',
+    dashboardTitle: 'ট্রেডিং টার্মিনাল',
+    uploadZone: 'চার্ট স্ক্রিনশট এখানে ড্রপ করুন',
+    scanning: 'নিউরাল স্ক্যান চলছে...',
+    signalTitle: 'এআই সিগন্যাল আউটপুট',
+    buySignal: 'BUY / উপরে',
+    sellSignal: 'SELL / নিচে',
+    confidence: 'নির্ভরযোগ্যতা লেভেল',
+    analysisTitle: 'ফান্ডামেন্টাল মার্কেট বিশ্লেষণ',
+    waitAnalysis: 'বাজার পরিস্থিতি বিশ্লেষণ করা হচ্ছে...'
+  },
+  ur: {
+    title: 'SureshotX.AI',
+    loginTitle: 'نیورل ٹرمینل رسائی',
+    emailLabel: 'ای میل پتہ',
+    emailPlaceholder: 'ای میل درج کریں...',
+    keyLabel: 'لائسنس کی',
+    keyPlaceholder: '3 بڑے حروف والی کی درج کریں...',
+    loginButton: 'سسٹم شروع کریں',
+    needLicense: 'لائسنس کی ضرورت ہے؟',
+    invalidKey: 'غلط لائسنس کی، رابطہ کریں @coderxx',
+    dashboardTitle: 'ٹریڈنگ ٹرمینل',
+    uploadZone: 'چارٹ کا اسکرین شاٹ یہاں رکھیں',
+    scanning: 'نیورل اسکین جاری ہے...',
+    signalTitle: 'AI سگنل آؤٹ پٹ',
+    buySignal: 'BUY / اوپر',
+    sellSignal: 'SELL / نیچے',
+    confidence: 'اعتماد کی سطح',
+    analysisTitle: 'بنیادی مارکیٹ تجزیہ',
+    waitAnalysis: 'مارکیٹ کے حالات کا تجزیہ کیا جا رہا ہے...'
+  },
+  hi: {
+    title: 'SureshotX.AI',
+    loginTitle: 'न्यूरल टर्मिनल एक्सेस',
+    emailLabel: 'ईमेल पता',
+    emailPlaceholder: 'ईमेल दर्ज करें...',
+    keyLabel: 'लाइसेन्स की',
+    keyPlaceholder: '3 बड़े अक्षरों वाली की दर्ज करें...',
+    loginButton: 'सिस्टम शुरू करें',
+    needLicense: 'लाइसेन्स चाहिए?',
+    invalidKey: 'अमान्य लाइसेन्स की, संपर्क करें @coderxx',
+    dashboardTitle: 'ट्रेडिंग टर्मिनल',
+    uploadZone: 'चार्ट स्क्रीनशॉट यहाँ ड्रॉप करें',
+    scanning: 'न्यूरल स्कैन जारी है...',
+    signalTitle: 'AI सिग्नल आउटपुट',
+    buySignal: 'BUY / ऊपर',
+    sellSignal: 'SELL / नीचे',
+    confidence: 'आत्मविश्वास स्तर',
+    analysisTitle: 'फंडामेंटल मार्केट विश्लेषण',
+    waitAnalysis: 'बाजार की स्थितियों का विश्लेषण किया जा रहा है...'
+  }
+};

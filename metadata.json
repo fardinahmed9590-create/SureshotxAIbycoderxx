@@ -1,0 +1,7 @@
+{
+  "name": "SureshotX.AI",
+  "description": "High-end AI-powered binary trading signal terminal with neural chart scanning and professional fundamental analysis.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
